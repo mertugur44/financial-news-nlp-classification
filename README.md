@@ -1,124 +1,147 @@
-# Doğal Dil İşleme ile Finansal Haberlerin Sınıflandırılması
+# Financial News Classification with Natural Language Processing
 
-Bu projede finansal haber başlıklarının **pozitif, negatif ve nötr** olarak sınıflandırılması için Doğal Dil İşleme (NLP), Makine Öğrenmesi ve Derin Öğrenme yöntemleri karşılaştırılmıştır.
+This project compares **Natural Language Processing (NLP), Machine Learning, and Deep Learning** approaches for classifying financial news headlines as **positive, negative, or neutral**.
 
-Çalışmada farklı veri ön işleme ve öznitelik çıkarım yöntemlerinin model performansına etkisi incelenmiş; geleneksel makine öğrenmesi modelleri ile derin öğrenme modellerinin sonuçları karşılaştırılmış ve YSA tabanlı geliştirilmiş bir model değerlendirilmiştir.
+The study evaluates how different preprocessing and feature extraction techniques affect model performance, compares traditional machine learning algorithms with deep learning architectures, and analyzes an improved Artificial Neural Network (ANN) model.
 
-## Veri Seti
+## Dataset
 
-Projede Kaggle üzerinde yayımlanan **Sentiment Analysis for Financial News** veri seti kullanılmıştır.
+The project uses the **Sentiment Analysis for Financial News** dataset published on Kaggle.
 
-Veri seti finansal haber başlıkları ve bunlara ait üç duygu sınıfından oluşmaktadır:
+The dataset contains financial news headlines labeled with one of three sentiment classes:
 
 - `positive`
 - `negative`
 - `neutral`
 
-Çalışmanın modelleme sürecinde **4.845 finansal haber kaydı** değerlendirilmiştir.
+A total of **4,845 financial news records** were used in the modeling process.
 
-📊 [`all-data.csv`](./all-data.csv) — Projede kullanılan finansal haber veri seti
+📊 [`all-data.csv`](./all-data.csv) — Financial news dataset used in the project
 
-## Veri Hazırlama ve NLP Süreci
+## NLP and Data Preparation Pipeline
 
-Modelleme öncesinde haber başlıklarına çeşitli veri hazırlama işlemleri uygulanmıştır:
+Before model training, the financial news headlines were processed through several preparation and feature engineering steps.
 
-- Metin temizleme
-- Küçük harfe dönüştürme
-- Noktalama işaretleri ve sayıların temizlenmesi
-- TF-IDF ile metinlerin sayısal özniteliklere dönüştürülmesi
-- Varyans Eşiği ile düşük varyanslı özniteliklerin incelenmesi
-- PCA ile boyut indirgeme
-- SMOTE ile sınıf dengesizliğinin ele alınması
-- 5-Fold Stratified Cross-Validation ile model değerlendirme
+| Stage | Method |
+| --- | --- |
+| Text Cleaning | Removal of punctuation, numbers, and unnecessary characters |
+| Normalization | Conversion of text to lowercase |
+| Feature Extraction | TF-IDF |
+| Feature Analysis | Variance Threshold |
+| Dimensionality Reduction | PCA |
+| Class Balancing | SMOTE |
+| Model Evaluation | 5-Fold Stratified Cross-Validation |
 
-TF-IDF aşamasında en fazla **5.000 öznitelik** kullanılmış ve PCA'nın model performansına etkisi ayrıca karşılaştırılmıştır.
+The TF-IDF representation was limited to a maximum of **5,000 features**.
 
-## Karşılaştırılan Modeller
+The effect of PCA on classification performance was also evaluated separately.
 
-### Makine Öğrenmesi
+## Compared Models
 
-- Naive Bayes
-- Support Vector Machine (SVM)
-- Logistic Regression
-- Random Forest
-- K-Nearest Neighbors (KNN)
+### Machine Learning Models
 
-### Derin Öğrenme
+| Model |
+| --- |
+| Naive Bayes |
+| Support Vector Machine (SVM) |
+| Logistic Regression |
+| Random Forest |
+| K-Nearest Neighbors (KNN) |
 
-- Artificial Neural Network (ANN / YSA)
-- Long Short-Term Memory (LSTM)
-- Convolutional Neural Network (CNN)
-- Hierarchical Attention Network (HAN)
-- Transformer
+### Deep Learning Models
 
-Bunlara ek olarak YSA tabanlı geliştirilmiş model üzerinde veri hazırlama, sınıf dengeleme ve öznitelik işleme yöntemlerinin etkisi incelenmiştir.
+| Model |
+| --- |
+| Artificial Neural Network (ANN) |
+| Long Short-Term Memory (LSTM) |
+| Convolutional Neural Network (CNN) |
+| Hierarchical Attention Network (HAN) |
+| Transformer |
 
-## En İyi Sonuç
+In addition, an improved ANN-based model was evaluated with different combinations of preprocessing, class balancing, and feature processing techniques.
 
-En yüksek performans, **PCA uygulanmadan değerlendirilen geliştirilmiş YSA modelinde** elde edilmiştir.
+## Best Result
 
-| Metrik | Sonuç |
+The highest performance was achieved by the **improved ANN model without PCA**.
+
+| Metric | Result |
 | --- | ---: |
-| Accuracy | **%91,46** |
-| Precision | **%91,54** |
-| Recall | **%91,46** |
-| F1-Score | **%91,37** |
-| Specificity | **%96,95** |
-| AUC | **%97,81** |
+| Accuracy | **91.46%** |
+| Precision | **91.54%** |
+| Recall | **91.46%** |
+| F1-Score | **91.37%** |
+| Specificity | **96.95%** |
+| AUC | **97.81%** |
 
-PCA uygulandığında doğruluk **%83,38** seviyesine gerilemiştir. Bu sonuç, bu veri setinde boyut indirgeme işleminin hesaplama maliyetini azaltabilmesine rağmen sınıflandırma performansında bilgi kaybına yol açabildiğini göstermiştir.
+When PCA was applied, accuracy decreased to **83.38%**.
 
-## Kaynak Kodlar
+This result indicates that, for this dataset, dimensionality reduction reduced computational complexity but also introduced information loss that negatively affected classification performance.
 
-Projenin Python kaynak kodları [`src/`](./src) klasörü altında yer almaktadır.
+## Source Code
 
-- [`preprocessing.py`](./src/preprocessing.py) — Veri ön işleme, TF-IDF, özellik seçimi, PCA ve çapraz doğrulama hazırlıkları
-- [`machine_learning_models.py`](./src/machine_learning_models.py) — Naive Bayes, SVM, Logistic Regression, Random Forest ve KNN modelleri
-- [`deep_learning_models.py`](./src/deep_learning_models.py) — ANN, LSTM, CNN, HAN ve Transformer deneyleri
-- [`custom_ann.py`](./src/custom_ann.py) — Geliştirilmiş YSA modeli, SMOTE, PCA karşılaştırmaları ve değerlendirme metrikleri
+The Python source code is located under the [`src/`](./src) directory.
 
-Kaynak kodların deney yapısı ve dosya açıklamaları için:
+| File | Description |
+| --- | --- |
+| [`preprocessing.py`](./src/preprocessing.py) | Text preprocessing, TF-IDF, feature selection, PCA, and cross-validation preparation |
+| [`machine_learning_models.py`](./src/machine_learning_models.py) | Naive Bayes, SVM, Logistic Regression, Random Forest, and KNN experiments |
+| [`deep_learning_models.py`](./src/deep_learning_models.py) | ANN, LSTM, CNN, HAN, and Transformer experiments |
+| [`custom_ann.py`](./src/custom_ann.py) | Improved ANN model, SMOTE, PCA comparison, and evaluation metrics |
+
+For additional details about the experiment structure and source files:
 
 📁 [`src/README.md`](./src/README.md)
 
-## Proje Dosyaları
+## Project Files
 
-- 📊 [`all-data.csv`](./all-data.csv) — Finansal haber veri seti
-- 💻 [`src/`](./src) — Python kaynak kodları
-- 📦 [`requirements.txt`](./requirements.txt) — Python bağımlılıkları
-- 📄 [`FINANCIAL_NEWS_NLP_ARTICLE.pdf`](./FINANCIAL_NEWS_NLP_ARTICLE.pdf) — Türkçe akademik makale
-- 📄 [`FINANCIAL_NEWS_NLP_ARTICLE_EN.pdf`](./FINANCIAL_NEWS_NLP_ARTICLE_EN.pdf) — İngilizce akademik makale
-- 📈 [`FINANCIAL_NEWS_NLP_RESULTS.pdf`](./FINANCIAL_NEWS_NLP_RESULTS.pdf) — Model karşılaştırmaları, confusion matrix'ler, PCA öncesi/sonrası sonuçlar ve diğer görseller
+| Resource | Description |
+| --- | --- |
+| [`all-data.csv`](./all-data.csv) | Financial news dataset |
+| [`src/`](./src) | Python source code |
+| [`requirements.txt`](./requirements.txt) | Python dependencies |
+| [`FINANCIAL_NEWS_NLP_ARTICLE.pdf`](./FINANCIAL_NEWS_NLP_ARTICLE.pdf) | Academic article in Turkish |
+| [`FINANCIAL_NEWS_NLP_ARTICLE_EN.pdf`](./FINANCIAL_NEWS_NLP_ARTICLE_EN.pdf) | Academic article in English |
+| [`FINANCIAL_NEWS_NLP_RESULTS.pdf`](./FINANCIAL_NEWS_NLP_RESULTS.pdf) | Model comparisons, confusion matrices, PCA results, and experiment visualizations |
 
-## Kullanılan Teknolojiler ve Yöntemler
+## Technologies and Methods
 
-`Python` `NLP` `Machine Learning` `Deep Learning` `TensorFlow` `Keras` `Scikit-learn` `Pandas` `NumPy` `TF-IDF` `SMOTE` `PCA` `ANN` `LSTM` `CNN` `HAN` `Transformer` `Stratified K-Fold`
+| Category | Technologies / Methods |
+| --- | --- |
+| Programming | Python |
+| NLP & Feature Engineering | TF-IDF, text preprocessing |
+| Machine Learning | Scikit-learn |
+| Deep Learning | TensorFlow, Keras |
+| Data Processing | Pandas, NumPy |
+| Class Balancing | SMOTE |
+| Dimensionality Reduction | PCA |
+| Evaluation | Stratified K-Fold Cross-Validation |
+| Neural Architectures | ANN, LSTM, CNN, HAN, Transformer |
 
-## Kurulum
+## Installation
 
-Gerekli Python bağımlılıkları repository kök dizinindeki `requirements.txt` dosyasında bulunmaktadır.
+Install the required Python dependencies using:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Kodlar proje kapsamında gerçekleştirilen farklı deneyleri temsil edecek şekilde `src/` klasörü altında düzenlenmiştir.
+The source code under `src/` is organized according to the different experiments performed during the study.
 
-## Akademik Makaleler
+## Academic Articles
 
-Çalışmanın yöntemleri, literatür incelemesi, deney süreci ve ayrıntılı model sonuçları akademik makalelerde yer almaktadır.
+The methodology, literature review, experimental process, and detailed model results are documented in the academic articles.
 
-🇹🇷 [Türkçe Makaleyi Görüntüle](./FINANCIAL_NEWS_NLP_ARTICLE.pdf)
+🇹🇷 [View the Turkish Article](./FINANCIAL_NEWS_NLP_ARTICLE.pdf)
 
-🇬🇧 [English Article](./FINANCIAL_NEWS_NLP_ARTICLE_EN.pdf)
+🇬🇧 [View the English Article](./FINANCIAL_NEWS_NLP_ARTICLE_EN.pdf)
 
-## Sonuçlar ve Görseller
+## Results and Visualizations
 
-Model karşılaştırmaları, karmaşıklık matrisleri, PCA öncesi ve sonrası deneyler ile diğer sonuç görselleri ayrı bir PDF dosyasında sunulmuştur.
+Model comparisons, confusion matrices, PCA experiments, and additional result visualizations are available in a separate PDF document.
 
-📈 [Model Sonuçlarını ve Görsellerini Görüntüle](./FINANCIAL_NEWS_NLP_RESULTS.pdf)
+📈 [View Model Results and Visualizations](./FINANCIAL_NEWS_NLP_RESULTS.pdf)
 
-## Çalışmanın Yazarları
+## Authors
 
 - Mert Uğur
 - Sudenaz Özel
