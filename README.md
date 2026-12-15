@@ -1,68 +1,63 @@
 # Financial News Classification with Natural Language Processing
 
-This project compares **Natural Language Processing (NLP), Machine Learning, and Deep Learning** approaches for classifying financial news headlines as **positive, negative, or neutral**.
+This project evaluates **Natural Language Processing (NLP), Machine Learning, and Deep Learning** methods for classifying financial news headlines into positive, negative, and neutral sentiment categories.
 
-The study evaluates how different preprocessing and feature extraction techniques affect model performance, compares traditional machine learning algorithms with deep learning architectures, and analyzes an improved Artificial Neural Network (ANN) model.
+The study compares traditional machine learning algorithms and deep learning architectures, examines the effects of text preprocessing and feature extraction techniques, and evaluates an improved Artificial Neural Network (ANN) model.
 
 ## Dataset
 
 The project uses the **Sentiment Analysis for Financial News** dataset published on Kaggle.
 
-The dataset contains financial news headlines labeled with one of three sentiment classes:
+| Property | Value |
+| --- | --- |
+| Total Records | 4,845 |
+| Data Type | Financial news headlines |
+| Classification Type | Multiclass sentiment classification |
+| Sentiment Classes | Positive, Negative, Neutral |
 
-- `positive`
-- `negative`
-- `neutral`
-
-A total of **4,845 financial news records** were used in the modeling process.
-
-📊 [`all-data.csv`](./all-data.csv) — Financial news dataset used in the project
+[View the Financial News Dataset](./all-data.csv)
 
 ## NLP and Data Preparation Pipeline
 
-Before model training, the financial news headlines were processed through several preparation and feature engineering steps.
+Financial news headlines were processed through several preprocessing and feature engineering stages before model training.
 
 | Stage | Method |
 | --- | --- |
 | Text Cleaning | Removal of punctuation, numbers, and unnecessary characters |
-| Normalization | Conversion of text to lowercase |
+| Normalization | Lowercase conversion |
 | Feature Extraction | TF-IDF |
-| Feature Analysis | Variance Threshold |
-| Dimensionality Reduction | PCA |
+| Feature Selection | Variance Threshold |
+| Dimensionality Reduction | Principal Component Analysis (PCA) |
 | Class Balancing | SMOTE |
 | Model Evaluation | 5-Fold Stratified Cross-Validation |
 
-The TF-IDF representation was limited to a maximum of **5,000 features**.
+The TF-IDF representation uses a maximum of **5,000 features**.
 
-The effect of PCA on classification performance was also evaluated separately.
+The effect of PCA on classification performance was evaluated through separate experiments.
 
 ## Compared Models
 
-### Machine Learning Models
+### Machine Learning
 
-| Model |
-| --- |
-| Naive Bayes |
-| Support Vector Machine (SVM) |
-| Logistic Regression |
-| Random Forest |
-| K-Nearest Neighbors (KNN) |
+- Naive Bayes
+- Support Vector Machine (SVM)
+- Logistic Regression
+- Random Forest
+- K-Nearest Neighbors (KNN)
 
-### Deep Learning Models
+### Deep Learning
 
-| Model |
-| --- |
-| Artificial Neural Network (ANN) |
-| Long Short-Term Memory (LSTM) |
-| Convolutional Neural Network (CNN) |
-| Hierarchical Attention Network (HAN) |
-| Transformer |
+- Artificial Neural Network (ANN)
+- Long Short-Term Memory (LSTM)
+- Convolutional Neural Network (CNN)
+- Hierarchical Attention Network (HAN)
+- Transformer
 
-In addition, an improved ANN-based model was evaluated with different combinations of preprocessing, class balancing, and feature processing techniques.
+An improved ANN model was also evaluated using different combinations of preprocessing, class balancing, and feature processing techniques.
 
-## Best Result
+## Model Results
 
-The highest performance was achieved by the **improved ANN model without PCA**.
+The highest classification performance was achieved by the **improved ANN model without PCA**.
 
 | Metric | Result |
 | --- | ---: |
@@ -73,13 +68,33 @@ The highest performance was achieved by the **improved ANN model without PCA**.
 | Specificity | **96.95%** |
 | AUC | **97.81%** |
 
-When PCA was applied, accuracy decreased to **83.38%**.
+### PCA Comparison
 
-This result indicates that, for this dataset, dimensionality reduction reduced computational complexity but also introduced information loss that negatively affected classification performance.
+| Model Configuration | Accuracy |
+| --- | ---: |
+| Improved ANN without PCA | **91.46%** |
+| Improved ANN with PCA | **83.38%** |
+
+The experiments showed that PCA reduced dimensionality but also resulted in information loss that affected classification performance on this dataset.
+
+## Technologies and Methods
+
+| Area | Technologies / Methods |
+| --- | --- |
+| Programming | Python |
+| Natural Language Processing | Text Preprocessing, TF-IDF |
+| Machine Learning | Scikit-learn |
+| Deep Learning | TensorFlow, Keras |
+| Data Processing | Pandas, NumPy |
+| Feature Selection | Variance Threshold |
+| Class Balancing | SMOTE |
+| Dimensionality Reduction | PCA |
+| Model Evaluation | Stratified K-Fold Cross-Validation |
+| Neural Architectures | ANN, LSTM, CNN, HAN, Transformer |
 
 ## Source Code
 
-The Python source code is located under the [`src/`](./src) directory.
+The Python implementation is organized under the [`src/`](./src) directory according to the experiments conducted in the study.
 
 | File | Description |
 | --- | --- |
@@ -88,58 +103,34 @@ The Python source code is located under the [`src/`](./src) directory.
 | [`deep_learning_models.py`](./src/deep_learning_models.py) | ANN, LSTM, CNN, HAN, and Transformer experiments |
 | [`custom_ann.py`](./src/custom_ann.py) | Improved ANN model, SMOTE, PCA comparison, and evaluation metrics |
 
-For additional details about the experiment structure and source files:
-
-📁 [`src/README.md`](./src/README.md)
-
-## Project Files
-
-| Resource | Description |
-| --- | --- |
-| [`all-data.csv`](./all-data.csv) | Financial news dataset |
-| [`src/`](./src) | Python source code |
-| [`requirements.txt`](./requirements.txt) | Python dependencies |
-| [`FINANCIAL_NEWS_NLP_ARTICLE.pdf`](./FINANCIAL_NEWS_NLP_ARTICLE.pdf) | Academic article in Turkish |
-| [`FINANCIAL_NEWS_NLP_ARTICLE_EN.pdf`](./FINANCIAL_NEWS_NLP_ARTICLE_EN.pdf) | Academic article in English |
-| [`FINANCIAL_NEWS_NLP_RESULTS.pdf`](./FINANCIAL_NEWS_NLP_RESULTS.pdf) | Model comparisons, confusion matrices, PCA results, and experiment visualizations |
-
-## Technologies and Methods
-
-| Category | Technologies / Methods |
-| --- | --- |
-| Programming | Python |
-| NLP & Feature Engineering | TF-IDF, text preprocessing |
-| Machine Learning | Scikit-learn |
-| Deep Learning | TensorFlow, Keras |
-| Data Processing | Pandas, NumPy |
-| Class Balancing | SMOTE |
-| Dimensionality Reduction | PCA |
-| Evaluation | Stratified K-Fold Cross-Validation |
-| Neural Architectures | ANN, LSTM, CNN, HAN, Transformer |
+Additional implementation details are available in the [source code documentation](./src/README.md).
 
 ## Installation
 
-Install the required Python dependencies using:
+Clone the repository:
+
+```bash
+git clone https://github.com/mertugur44/financial-news-nlp-classification.git
+cd financial-news-nlp-classification
+```
+
+Install the required Python dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-The source code under `src/` is organized according to the different experiments performed during the study.
+The experiment implementations are located in the `src/` directory.
 
-## Academic Articles
+## Project Documentation
 
-The methodology, literature review, experimental process, and detailed model results are documented in the academic articles.
+The academic articles document the literature review, research methodology, experimental process, and model evaluation results.
 
-🇹🇷 [View the Turkish Article](./FINANCIAL_NEWS_NLP_ARTICLE.pdf)
-
-🇬🇧 [View the English Article](./FINANCIAL_NEWS_NLP_ARTICLE_EN.pdf)
-
-## Results and Visualizations
-
-Model comparisons, confusion matrices, PCA experiments, and additional result visualizations are available in a separate PDF document.
-
-📈 [View Model Results and Visualizations](./FINANCIAL_NEWS_NLP_RESULTS.pdf)
+| Resource | Description |
+| --- | --- |
+| [Turkish Academic Article](./FINANCIAL_NEWS_NLP_ARTICLE.pdf) | Research methodology and findings in Turkish |
+| [English Academic Article](./FINANCIAL_NEWS_NLP_ARTICLE_EN.pdf) | Research methodology and findings in English |
+| [Model Results and Visualizations](./FINANCIAL_NEWS_NLP_RESULTS.pdf) | Model comparisons, confusion matrices, PCA experiments, and result visualizations |
 
 ## Authors
 
